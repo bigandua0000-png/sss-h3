@@ -1,0 +1,30 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-c",
+      "-O3",
+      "-std=c++23",
+      "-o",
+      "genwav.cgi",
+      "genwav.cpp"
+    ],
+    "directory": "/home/yvie/faust/2025/faustctf/birthday-melody/cgi",
+    "file": "/home/yvie/faust/2025/faustctf/birthday-melody/cgi/genwav.cpp",
+    "output": "/home/yvie/faust/2025/faustctf/birthday-melody/cgi/genwav.cgi"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-c",
+      "-O3",
+      "-std=c++23",
+      "-o",
+      "account.cgi",
+      "account.cpp"
+    ],
+    "directory": "/home/yvie/faust/2025/faustctf/birthday-melody/cgi",
+    "file": "/home/yvie/faust/2025/faustctf/birthday-melody/cgi/account.cpp",
+    "output": "/home/yvie/faust/2025/faustctf/birthday-melody/cgi/account.cgi"
+  }
+]

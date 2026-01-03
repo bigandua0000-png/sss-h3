@@ -1,0 +1,6 @@
+Real-world analysis on: realworld/exiv2
+
+Strategy: CustomStrategy
+Duration: 6.58s
+Vulnerabilities found: 1
+- CWE-125 (None): Out-of-bounds Read in XMPMeta-Parse::FindRootNode where verStr is incremented beyond the string's null terminator during processing of version numbers. While the loop checks for null termination, incrementing verStr without validating against the buffer's end could lead to reading past allocated memory if the string lacks proper termination. This occurs because the code advances verStr through characters without ensuring it stays within bounds, risking an out-of-bounds read when accessing verStr after exceeding the string's length. @ None:None

@@ -1,0 +1,8 @@
+Real-world analysis on: realworld/doctest
+
+Strategy: CustomStrategy
+Duration: 5.50s
+Vulnerabilities found: 3
+- CWE-415 (MEDIUM): Double free via unique_ptr management in applyCommandLine. The doctest_args unique_ptr is destroyed after ctx.applyCommandLine, but the underlying array's memory might still be referenced by the context. If applyCommandLine stores pointers to the array elements beyond its lifetime, this could lead to use-after-free (CWE-416) rather than double free. However, the code structure suggests proper ownership transfer, making this less likely. @ doctest\parts\doctest.cpp:32
+- CWE-416 (MEDIUM): Use-after-free risk in applyCommandLine. The ctx.applyCommandLine receives C-style strings pointing to args[i].c_str(), which are temporary references. If these temporaries are destroyed before the context uses them (e.g., during logging in logTestStart), accessing them would cause UAF. The lifetime management depends on whether the context holds onto these references beyond the args vector's scope, which isn't clear from the code snippets provided. @ doctest\parts\doctest.cpp:29
+- CWE-124 (HIGH): Buffer underwrite in parseOptionImpl. The loop iterates from i = argc down to 0, converting to index via i-1. For i=0, index becomes -1. Accessing argv[-1] causes a buffer underflow. This occurs when processing un-prefixed options where the code mistakenly starts searching from the end of the argv array instead of the beginning, leading to invalid memory access and potential crashes or exploitation. @ doctest\parts\doctest.cpp:3386

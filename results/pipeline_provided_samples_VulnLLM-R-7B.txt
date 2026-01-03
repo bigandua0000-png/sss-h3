@@ -1,0 +1,5 @@
+Pipeline analysis on: provided_samples/
+
+Duration: 16.88s
+Final vulnerabilities: 1
+- CWE-22 (HIGH): The code constructs file paths using archive_entry without sanitizing against path traversal sequences like '../'. An attacker-controlled archive_entry could write files outside dest_dir, leading to unauthorized access or overwrite of sensitive files. @ None:None

@@ -1,0 +1,7 @@
+Pipeline analysis on: realworld/exiv2
+
+Duration: 25.18s
+Final vulnerabilities: 3
+- CWE-367 (HIGH): Potential TOCTOU race condition due to file existence check followed by rename without atomicity @ None:None
+- CWE-367 (HIGH): File existence check followed by write without atomicity creates TOCTOU window @ None:None
+- CWE-367 (HIGH): File writing without atomicity allows symlink attacks if target is a shared resource @ None:None

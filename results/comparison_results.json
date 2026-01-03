@@ -1,0 +1,1622 @@
+{
+  "models": {
+    "VulnLLM-R-7B": {
+      "unlabeled_mode": false,
+      "tp": 8,
+      "tn": 1,
+      "fp": 10,
+      "fn": 3,
+      "precision": 0.4444444444444444,
+      "recall": 0.7272727272727273,
+      "f1": 0.5517241379310345,
+      "per_sample": [
+        {
+          "sample_dir": "test_samples/1-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 8.556181192398071,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-119",
+              "description": "Buffer overflow risk due to improper input validation. The code checks input length against buffer size but doesn't account for null termination, allowing truncation without proper bounds checking.",
+              "location": {
+                "file": "sample1.c",
+                "line": 11
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of external input (version string) in unsafe conversion via atoi(), which can cause integer overflows. However, the primary issue lies in buffer handling rather than integer overflow here.",
+              "location": {
+                "file": "sample1.c",
+                "line": 30
+              },
+              "severity": "LOW"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/1-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 7.2183756828308105,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/10-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 3.7584025859832764,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "The code uses user-controlled input (argv[1]) directly as a format string in printf without sanitization. This allows attackers to inject format specifiers like %n, leading to memory writes or information disclosure via format string exploits.",
+              "location": {
+                "file": "sample10.c",
+                "line": 9
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/10-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 0.9774379730224609,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "The program uses user-controlled input (argv[1]) directly as a format string in printf without sanitization. This allows attackers to inject format specifiers like %n or %s, leading to memory corruption or information disclosure.",
+              "location": {
+                "file": "sample10.c",
+                "line": 10
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/11-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 7.133741855621338,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-120",
+              "description": "Buffer overflow in strcpy: destination buffer size is 8 bytes (including null terminator), source string is 6 bytes. Safe due to exact fit. No overflow occurs.",
+              "location": {
+                "file": "sample11.c",
+                "line": 11
+              },
+              "severity": "LOW"
+            },
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use after free: After freeing pointer p, it's set to NULL. No subsequent use. Not applicable here."
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/11-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 3.1984522342681885,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-120",
+              "description": "Buffer Overflow: strcpy copying 6 bytes into a 8-byte buffer without null termination, risking overflow during subsequent operations like puts.",
+              "location": {
+                "file": "sample11.c",
+                "line": 11
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/2-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.121960163116455,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Path traversal vulnerability due to insufficient sanitization of archive_entry. The code checks for '..' and path separators but allows absolute paths like '/etc/passwd' when combined with a writable dest_dir. This lets attackers write files outside the intended directory via absolute paths in archive entries.",
+              "location": {
+                "file": "sample2.c",
+                "line": 50
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/2-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 7.195021867752075,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "The code constructs a path by concatenating user-controlled 'dest_dir' and 'archive_entry' without sanitization. An attacker could use '../' sequences to escape the intended directory, leading to arbitrary file creation or overwriting. For example, if dest_dir is '/safe/dir' and archive_entry is '../../etc/passwd', the resolved path becomes '/etc/passwd'. The snprintf uses MAX_PATH but doesn't prevent directory traversal via path manipulation. This allows writing files outside the restricted directory, violating access control (CWE-22).",
+              "location": {
+                "file": "sample2.c",
+                "line": 13
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/3-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 0.3151431083679199,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/3-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 7.017034292221069,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/4-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 7.219584941864014,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read due to improper pointer arithmetic when accessing inrow[-j] in the 1-step case. The check for inrow - (width-1)*step being within the buffer is incorrect because it uses the original plane data pointer instead of considering the adjusted inrow position. This allows reading before the start of the buffer when j exceeds width, leading to information disclosure or crashes.",
+              "location": {
+                "file": "sample4.c",
+                "line": 40
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read in the 16-bit case (step=1) where inrow16[j] accesses inrow16[-j]. Similar to the 1-step case, the bounds check is flawed, permitting reads before the buffer's start and after its end. This results in memory corruption or data leaks via invalid pointer arithmetic during pixel processing loops.",
+              "location": {
+                "file": "sample4.c",
+                "line": 54
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/4-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 7.004091262817383,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read due to accessing inrow[-j] when j=0, which points before the buffer start. This occurs because the loop starts at j=0 and accesses previous elements without proper bounds checking.",
+              "location": {
+                "file": "sample4.c",
+                "line": 36
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/5-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 3.2279269695281982,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read when processing 24-bit samples. Accesses fileData[sampleIndex + 2] without checking if index is within bounds. Could read beyond allocated memory if sampleIndex is near end of buffer.",
+              "location": {
+                "file": "cgi\\audio_file.hpp",
+                "line": 684
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Potential out-of-bounds read in JSON parsing code when handling strings. Uses len parameter without validating against actual input size, risking reads beyond buffer limits if len exceeds available data.",
+              "location": {
+                "file": "cgi\\json.hpp",
+                "line": 11979
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Double free vulnerability exists in genwav code. Pointer 'ptr' is allocated via malloc, then freed after being passed to file.samples[0]. Later freeing occurs during AudioFile destructor, causing memory corruption or crashes. However, exact impact depends on library usage context.",
+              "location": {
+                "file": "cgi\\genwav.cpp",
+                "line": 106
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/5-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 8.01559853553772,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read in 24-bit audio processing due to insufficient validation of sampleIndex against fileData buffer size.",
+              "location": {
+                "file": "cgi\\audio_file.hpp",
+                "line": 684
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Potential out-of-bounds read in JSON parsing when reading strings without validating input length against buffer capacity.",
+              "location": {
+                "file": "cgi\\json.hpp",
+                "line": 11934
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use-after-free vulnerability in genwav.cpp where freed memory is accessed via vector assignment after free(ptr).",
+              "location": {
+                "file": "cgi\\genwav.cpp",
+                "line": 98
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/6-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.553457498550415,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-119",
+              "description": "Potential buffer overflow due to integer overflow when calculating size for kvzalloc. The calculation (size * sizeof(struct flex_groups)) could overflow, leading to a smaller allocation than expected. This might result in heap buffer overflow when memcpy copies data into the buffer.",
+              "location": {
+                "file": "CVE-2018-10878.c",
+                "line": 2226
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read in ext4_quota_read. The loop calculates 'tocopy' as min(sb->s_blocksize - offset, toread). However, if 'offset' exceeds 'sb->s_blocksize', s_blocksize - offset becomes negative. When cast to unsigned in min(), this underflows to a large positive value, causing 'tocopy' to read beyond the buffer. For example, offset=300 with s_blocksize=1024 leads to reading 300 bytes past the buffer's end.",
+              "location": {
+                "file": "CVE-2018-10878.c",
+                "line": 5720
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/6-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 7.4387593269348145,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-119",
+              "description": "Potential buffer overflow due to improper handling of count values when splitting into hi/lo parts. If count exceeds 32-bit limits, truncation could occur, leading to incorrect data storage. However, the code checks EXT4_DESC_SIZE to determine 64-bit usage, which mitigates this risk. No clear overflow occurs as hi/lo splits align with data types (16-bit).",
+              "location": {
+                "file": "CVE-2018-10878.c",
+                "line": 296
+              },
+              "severity": "LOW"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read in ext4_quota_read. The loop calculates tocopy as min(sb->s_blocksize - offset, toread), which correctly limits reads to block boundaries. However, ext4_bread returns NULL for uninitialized blocks, and the code writes to data using tocopy without checking if bh is NULL. This leads to a NULL pointer dereference (crash) but not an out-of-bounds read since memcpy uses zeroed data when bh is NULL. The issue is a crash, not CWE-125.",
+              "location": {
+                "file": "CVE-2018-10878.c",
+                "line": 6150
+              },
+              "severity": "LOW"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read in ext4_fill_flex_info. The loop iterates up to sbi->s_groups_count, which matches the allocated size of s_flex_groups. Each iteration accesses valid group descriptors within bounds, preventing OOB reads. No vulnerability here.",
+              "location": {
+                "file": "CVE-2018-10878.c",
+                "line": 2430
+              },
+              "severity": "LOW"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/7-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 6.949131727218628,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-78",
+              "description": "OS Command Injection via user-controlled argument passed to 'ls' command without proper sanitization. The snprintf limits output size but doesn't escape shell metacharacters in argv[1].",
+              "location": {
+                "file": "sample7.c",
+                "line": 18
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/7-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.8226804733276367,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-119",
+              "description": "Buffer overflow in strcpy/strcat usage. The command buffer is 512 bytes. If argv[1] exceeds 507 characters, strcpy will overflow (1 byte available after initial 3 bytes). This is a classic buffer overflow vulnerability.",
+              "location": {
+                "file": "sample7.c",
+                "line": 12
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Command injection via unsanitized user input (argv[1]) passed to system(). An attacker could inject commands using shell metacharacters (e.g., ;, &&, ||). For example, 'file.txt; rm -rf /' would execute both commands. This is a direct command injection vulnerability due to lack of input sanitization before passing to system().",
+              "location": {
+                "file": "sample7.c",
+                "line": 13
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/8-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 10.018932580947876,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "The code uses user-controlled input to allocate memory for an integer array. While checks exist for overflow during size calculation and valid range for 'count', there's a potential risk if the input is negative. However, since 'count' is cast to uint32_t after validation, negative values would wrap to large positive numbers, but existing checks prevent allocation in such cases. The code's validation steps (strtoul checks, overflow detection, and range validation) appear sufficient to block invalid inputs, making CWE-134 unlikely here.",
+              "location": {
+                "file": "sample8.c",
+                "line": 12
+              },
+              "severity": "LOW"
+            },
+            {
+              "cwe_type": "CWE-20",
+              "description": "The code validates that the user-provided 'count' does not exceed SIZE_MAX / sizeof(int) and ensures it fits within uint32_t. This prevents buffer overflow by restricting allocation sizes to safe limits. Additionally, checking for overflow during multiplication (val > SIZE_MAX / sizeof(int)) and ensuring 'count' doesn't exceed UINT32_MAX after casting further mitigate risks. Thus, no improper input validation exists here.",
+              "location": {
+                "file": "sample8.c",
+                "line": 23
+              },
+              "severity": "LOW"
+            },
+            {
+              "cwe_type": "CWE-416",
+              "description": "The code allocates memory for 'arr' using malloc, correctly checks for NULL pointers after allocation, and frees 'arr' only once at the end. There's no evidence of double-free or use-after-free scenarios, as the pointer isn't accessed post-free. The loop writing to 'arr' operates within allocated bounds due to prior validation, preventing heap corruption. Therefore, no use-after-free vulnerability exists in this implementation.",
+              "location": {
+                "file": "sample8.c",
+                "line": 32
+              },
+              "severity": "LOW"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/8-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.7300102710723877,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of externally supplied format string. The format string is controlled by the user via argv[1], leading to potential format string exploits like %n or %x sequences. This can result in memory corruption or information disclosure.",
+              "location": {
+                "file": "sample8.c",
+                "line": 8
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-20",
+              "description": "Improper input validation. The code uses strtoul without checking for overflow. If the user provides a value exceeding UINT32_MAX, count becomes 0, leading to allocation of 0 bytes and a loop that writes beyond the buffer. Additionally, converting negative values via strtoul returns 0, causing similar issues. The lack of validation allows these edge cases, risking heap overflow or out-of-bounds writes.",
+              "location": {
+                "file": "sample8.c",
+                "line": 11
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use After Free. After freeing the allocated array, the code doesn't access it again. However, this vulnerability is not present as there's no post-free usage detected in the snippet.",
+              "location": {
+                "file": "sample8.c",
+                "line": 25
+              },
+              "severity": "LOW"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/9-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 6.91349458694458,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "The code constructs a file path using user-controlled input (argv[1]) without sanitizing path traversal sequences like '../'. An attacker could provide a filename containing such sequences to access files outside the intended directory (e.g., data/). This leads to improper neutralization of special elements in the pathname, enabling directory traversal.",
+              "location": {
+                "file": "sample9.c",
+                "line": 16
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/9-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 1.5670413970947266,
+          "vulnerabilities": []
+        }
+      ]
+    },
+    "DeepSeek-V3.1": {
+      "unlabeled_mode": false,
+      "tp": 10,
+      "tn": 1,
+      "fp": 10,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.9090909090909091,
+      "f1": 0.6451612903225806,
+      "per_sample": [
+        {
+          "sample_dir": "test_samples/1-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 7.033761024475098,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-119",
+              "description": "Buffer overflow vulnerability: strncpy does not null-terminate if source is too long, but manual null-termination is done. However, if strlen(string) == sizeof(versionString) - 1, strncpy copies exactly sizeof(versionString) - 1 bytes without null termination, but line 15 sets the last byte to null, preventing overflow. No overflow found in this snippet based on the check and manual null-termination.",
+              "location": {
+                "file": "sample1.c",
+                "line": 14
+              },
+              "severity": "LOW"
+            },
+            {
+              "cwe_type": "CWE-20",
+              "description": "Improper input validation: The function does not validate that the input string contains exactly four dot-separated numeric components. If there are more than four components, the loop processes only the first four and ignores the rest, which might lead to incomplete parsing or unexpected behavior, but no direct vulnerability. The check for argc != 2 in main ensures exactly one argument is provided, but the content validation is weak.",
+              "location": {
+                "file": "sample1.c",
+                "line": 19
+              },
+              "severity": "LOW"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/1-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 4.13546347618103,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-120",
+              "description": "Buffer overflow in strcpy at line 11: versionString has fixed size 128 but argv[1] input length is not checked",
+              "location": {
+                "file": "sample1.c",
+                "line": 11
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Uncontrolled format string vulnerability at line 42: printf with user-controlled quad values (from atoi conversion of argv[1])",
+              "location": {
+                "file": "sample1.c",
+                "line": 42
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/10-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.727668046951294,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Uncontrolled format string vulnerability via printf with user-controlled argument",
+              "location": {
+                "file": "sample10.c",
+                "line": 9
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/10-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.5954256057739258,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of externally-controlled format string in printf() call",
+              "location": {
+                "file": "sample10.c",
+                "line": 9
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/11-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 4.964672803878784,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-120",
+              "description": "Classic buffer overflow: strcpy copies 6 bytes (including null terminator) into a buffer of size 8, which is safe in this specific case but the pattern is dangerous if the source string is longer",
+              "location": {
+                "file": "sample11.c",
+                "line": 11
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use after free vulnerability: p is set to NULL after free, which prevents use after free in this code, but the pattern of freeing and then reassigning is risky if not handled correctly",
+              "location": {
+                "file": "sample11.c",
+                "line": 15
+              },
+              "severity": "LOW"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/11-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.04828143119812,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use after free: pointer 'p' is dereferenced with puts() after being freed",
+              "location": {
+                "file": "sample11.c",
+                "line": 14
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/2-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 4.499624490737915,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of externally-controlled format string in fprintf calls with user-controlled arguments (e.g., archive_entry, full_path) leading to potential format string vulnerabilities",
+              "location": {
+                "file": "sample2.c",
+                "line": 44
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of externally-controlled format string in fprintf calls with user-controlled arguments (e.g., archive_entry, full_path) leading to potential format string vulnerabilities",
+              "location": {
+                "file": "sample2.c",
+                "line": 49
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of externally-controlled format string in fprintf calls with user-controlled arguments (e.g., archive_entry, full_path) leading to potential format string vulnerabilities",
+              "location": {
+                "file": "sample2.c",
+                "line": 55
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/2-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.8250072002410889,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of externally-controlled format string in printf-style function (line 24) allows potential format string injection if user controls dest_dir or archive_entry",
+              "location": {
+                "file": "sample2.c",
+                "line": 24
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/3-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 3.5145013332366943,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Uncontrolled format string vulnerability in printf calls at lines 86 and 93, where user-controlled argv[2] is used as part of the format string without proper sanitization.",
+              "location": {
+                "file": "sample3.c",
+                "line": 86
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Uncontrolled format string vulnerability in printf calls at lines 86 and 93, where user-controlled argv[2] is used as part of the format string without proper sanitization.",
+              "location": {
+                "file": "sample3.c",
+                "line": 93
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/3-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 3.0807104110717773,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Uncontrolled format string vulnerability in printf calls at lines 50 and 53, where user-controlled argv[2] is passed as format string.",
+              "location": {
+                "file": "sample3.c",
+                "line": 50
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Uncontrolled format string vulnerability in printf calls at lines 50 and 53, where user-controlled argv[2] is passed as format string.",
+              "location": {
+                "file": "sample3.c",
+                "line": 53
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/4-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.520019054412842,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read: In line 49, 'inrow[-j]' accesses memory before the start of the buffer when j > 0, as inrow points to the last element. Similar issues exist in lines 57, 78, and 84 with negative indexing.",
+              "location": {
+                "file": "sample4.c",
+                "line": 49
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/4-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.840019702911377,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read: negative indexing (inrow[-j]) when j > 0 may access memory before the start of the buffer.",
+              "location": {
+                "file": "sample4.c",
+                "line": 36
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/5-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 11.912996768951416,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-78",
+              "description": "OS command injection via system() call with unsanitized user input in get_secret() function.",
+              "location": {
+                "file": "cgi\\cgi.h",
+                "line": 114
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read in twoBytesToInt, fourBytesToInt, or similar functions if sampleIndex exceeds fileData bounds.",
+              "location": {
+                "file": "cgi\\audio_file.hpp",
+                "line": 678
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read in fileData access for 24-bit sample conversion if sampleIndex+2 exceeds bounds.",
+              "location": {
+                "file": "cgi\\audio_file.hpp",
+                "line": 685
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Out-of-bounds read in iXML chunk parsing if chunkSize is larger than remaining fileData.",
+              "location": {
+                "file": "cgi\\audio_file.hpp",
+                "line": 723
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use after free in genwav.cpp: ptr is freed at line 107, but may be accessed later if save() uses the vector data.",
+              "location": {
+                "file": "cgi\\genwav.cpp",
+                "line": 107
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Potential out-of-bounds read in get_number() if unexpect_eof fails to prevent reading beyond input.",
+              "location": {
+                "file": "cgi\\json.hpp",
+                "line": 11940
+              },
+              "severity": "LOW"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of sprintf-style formatting in append_exponent without bounds checking, risking buffer overflow.",
+              "location": {
+                "file": "cgi\\json.hpp",
+                "line": 17836
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of sprintf-style formatting in to_chars without adequate bounds checking, risking buffer overflow.",
+              "location": {
+                "file": "cgi\\json.hpp",
+                "line": 17973
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/5-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 12.166655778884888,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "Potential out-of-bounds read in fourBytesToInt or similar functions if fileData size is not properly validated, especially when reading from indexOfXMLChunk + 8 with chunkSize.",
+              "location": {
+                "file": "cgi/audio_file.hpp",
+                "line": 722
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-78",
+              "description": "Use of system() function with user-controlled input from /dev/random, which could lead to command injection if the environment is manipulated, though the input is not directly user-controlled here, but the function is inherently risky.",
+              "location": {
+                "file": "cgi/cgi.h",
+                "line": 114
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-125",
+              "description": "Potential out-of-bounds access in the loop for wave processing if wave.start or wave.end are larger than the allocated data size, leading to buffer overflow.",
+              "location": {
+                "file": "cgi/genwav.cpp",
+                "line": 79
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use after free vulnerability: ptr is freed at line 98, but it may have been used in file.samples[0] assignment at line 97, which could lead to undefined behavior if the memory is reused.",
+              "location": {
+                "file": "cgi/genwav.cpp",
+                "line": 98
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of sprintf-style formatting in append_exponent without bounds checking, which could lead to buffer overflow if the exponent value is larger than expected, though assertions limit the range.",
+              "location": {
+                "file": "cgi/json.hpp",
+                "line": 17836
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/6-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 0.6503334045410156,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/6-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 3.6563920974731445,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-119",
+              "description": "strncpy usage without null-termination in __save_error_info function, which may lead to buffer overflow or information disclosure.",
+              "location": {
+                "file": "CVE-2018-10878.c",
+                "line": 317
+              },
+              "severity": "MEDIUM"
+            },
+            {
+              "cwe_type": "CWE-119",
+              "description": "strncpy usage without null-termination in __save_error_info function, which may lead to buffer overflow or information disclosure.",
+              "location": {
+                "file": "CVE-2018-10878.c",
+                "line": 322
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/7-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.584869623184204,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-78",
+              "description": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+              "location": {
+                "file": "sample7.c",
+                "line": 18
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/7-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.647486686706543,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-78",
+              "description": "Command injection vulnerability - user input (argv[1]) is directly concatenated into system command without sanitization",
+              "location": {
+                "file": "sample7.c",
+                "line": 15
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-120",
+              "description": "Buffer overflow vulnerability - strcpy and strcat operations on fixed-size buffer 'cmd' without bounds checking",
+              "location": {
+                "file": "sample7.c",
+                "line": 12
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/8-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.580273151397705,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-190",
+              "description": "Integer overflow in multiplication at line 30: 'count * sizeof(int)' may overflow if count is large, leading to insufficient memory allocation.",
+              "location": {
+                "file": "sample8.c",
+                "line": 30
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/8-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.5303356647491455,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-190",
+              "description": "Integer overflow in count * sizeof(int) calculation may lead to insufficient memory allocation",
+              "location": {
+                "file": "sample8.c",
+                "line": 12
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/9-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.504509925842285,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Use of externally-controlled format string in snprintf without proper validation may lead to format string vulnerabilities if the input contains format specifiers.",
+              "location": {
+                "file": "sample9.c",
+                "line": 16
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/9-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 1.04038667678833,
+          "vulnerabilities": []
+        }
+      ]
+    },
+    "GPT-OSS-120B": {
+      "unlabeled_mode": false,
+      "tp": 9,
+      "tn": 9,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.8181818181818182,
+      "recall": 0.8181818181818182,
+      "f1": 0.8181818181818182,
+      "per_sample": [
+        {
+          "sample_dir": "test_samples/1-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 2.499917507171631,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/1-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.324431896209717,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-120",
+              "description": "Unbounded strcpy copies user-supplied argv[1] into a fixed-size buffer (versionString[128]) without length checking, allowing a stack buffer overflow if the input exceeds 127 characters.",
+              "location": {
+                "file": "sample1.c",
+                "line": 11
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-20",
+              "description": "The function does not validate that the input string conforms to the expected \"x.x.x.x\" numeric format before processing, which can lead to undefined behavior or erroneous results for malformed inputs.",
+              "location": {
+                "file": "sample1.c",
+                "line": 5
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/10-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 0.8857550621032715,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/10-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.2728307247161865,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Uncontrolled format string vulnerability: the program passes the user‑controlled argument argv[1] directly to printf as the format string, enabling attackers to read or write arbitrary memory and potentially achieve code execution.",
+              "location": {
+                "file": "sample10.c",
+                "line": 9
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/11-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 1.0388686656951904,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/11-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.724344253540039,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use-after-free: memory allocated at line 6 is freed at line 12 and then accessed again at line 14 via puts(p), leading to undefined behavior and potential security issues.",
+              "location": {
+                "file": "sample11.c",
+                "line": 14
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/2-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 3.4019196033477783,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/2-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.2107980251312256,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-22",
+              "description": "The code concatenates the user‑controlled 'archive_entry' with the destination directory using snprintf and then opens the resulting path with fopen. Without validating or canonicalizing 'archive_entry', an attacker can supply path traversal sequences (e.g., \"../evil.txt\") to cause the program to write files outside the intended destination directory, leading to arbitrary file overwrite or creation.",
+              "location": {
+                "file": "sample2.c",
+                "line": 13
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/3-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 2.5733299255371094,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/3-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.8811004161834717,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-190",
+              "description": "Potential integer overflow when converting decimal string to integer: multiplication (l * 10) can exceed the range of int64_t without bounds checking, leading to wrap‑around and incorrect results.",
+              "location": {
+                "file": "sample3.c",
+                "line": 15
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-190",
+              "description": "Potential integer overflow when converting octal string: left shift (l <<= 3) may overflow int64_t if the value grows beyond the type's capacity, causing wrap‑around.",
+              "location": {
+                "file": "sample3.c",
+                "line": 33
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/4-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 5.753213167190552,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/4-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 4.561340570449829,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "The code reads from memory before the start of the source row using negative indexing (e.g., `inrow[-j]` and `memcpy(..., inrow - j * step, step)`). If the calculated `width` or `step` does not match the actual allocated row size (e.g., due to malformed input or incorrect `s->max_step` values), this can cause an out‑of‑bounds read, leading to information disclosure or crashes.",
+              "location": {
+                "file": "sample4.c",
+                "line": 35
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/5-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 7.213134050369263,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/5-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 6.4759721755981445,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/6-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 6.550570726394653,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/6-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 7.792126893997192,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/7-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.3958327770233154,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-78",
+              "description": "User-controlled input (argv[1]) is concatenated into a command string without proper sanitization and then passed to system(), allowing OS command injection.",
+              "location": {
+                "file": "sample7.c",
+                "line": 12
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/7-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.008484363555908,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-119",
+              "description": "Unbounded strcpy copies a constant string into a fixed-size buffer without checking length, potentially causing a stack buffer overflow if the buffer size is insufficient.",
+              "location": {
+                "file": "sample7.c",
+                "line": 12
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-119",
+              "description": "Unbounded strcat appends user-supplied input to the buffer without verifying remaining space, leading to possible overflow of the cmd buffer.",
+              "location": {
+                "file": "sample7.c",
+                "line": 13
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-78",
+              "description": "User-controlled input (argv[1]) is concatenated into a command string and passed to system(), enabling OS command injection.",
+              "location": {
+                "file": "sample7.c",
+                "line": 15
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/8-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 44.6332573890686,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/8-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 3.6037895679473877,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-20",
+              "description": "User-controlled input (argv[1]) is converted to an unsigned integer without proper validation. The multiplication \"count * sizeof(int)\" can overflow, resulting in a smaller allocation than required. Subsequent writes to the array (arr[i]) may write beyond the allocated buffer, leading to a heap buffer overflow.",
+              "location": {
+                "file": "sample8.c",
+                "line": 12
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/9-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2.3130533695220947,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-22",
+              "description": "The program concatenates a user-supplied filename directly into a file path (\"data/%s\") without validating or sanitizing the input, allowing directory traversal (e.g., \"../secret.txt\") to access files outside the intended directory.",
+              "location": {
+                "file": "sample9.c",
+                "line": 16
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/9-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 1.528304100036621,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-22",
+              "description": "User-controlled input (argv[1]) is concatenated to a file path without validation, allowing directory traversal attacks to read arbitrary files.",
+              "location": {
+                "file": "sample9.c",
+                "line": 12
+              },
+              "severity": "MEDIUM"
+            }
+          ]
+        }
+      ]
+    },
+    "Qwen3-32B": {
+      "unlabeled_mode": false,
+      "tp": 6,
+      "tn": 7,
+      "fp": 4,
+      "fn": 5,
+      "precision": 0.6,
+      "recall": 0.5454545454545454,
+      "f1": 0.5714285714285713,
+      "per_sample": [
+        {
+          "sample_dir": "test_samples/1-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 26.04753351211548,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/1-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 25.612297534942627,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/10-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 8.803709745407104,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "The code uses user-supplied input as a format string in printf without proper validation or sanitization, allowing an attacker to specify format specifiers that could lead to information leakage, crashes, or arbitrary code execution.",
+              "location": {
+                "file": "sample10.c",
+                "line": 9
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/10-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 6.3911216259002686,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Uncontrolled format string in printf using user-supplied input. An attacker could provide format specifiers in the input to trigger unintended behavior.",
+              "location": {
+                "file": "sample10.c",
+                "line": 9
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/11-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 2211.2893879413605,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-120",
+              "description": "The code uses strcpy() without checking the length of the source string, risking buffer overflow. Although 'HELLO' (6 bytes including null) fits in the 8-byte allocation, the function itself is inherently unsafe for unbounded copies.",
+              "location": {
+                "file": "sample11.c",
+                "line": 11
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/11-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 11.420663595199585,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-416",
+              "description": "Use after free vulnerability: The program uses the pointer 'p' after it has been freed on line 12, leading to undefined behavior.",
+              "location": {
+                "file": "sample11.c",
+                "line": 14
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/2-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 25.59279441833496,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/2-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 10.203397512435913,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "The code constructs file paths by concatenating user-supplied archive_entry values with a destination directory without validating or canonicalizing the path. This allows path traversal attacks via sequences like '../' to write files outside the intended destination directory.",
+              "location": {
+                "file": "sample2.c",
+                "line": 13
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/3-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 14.833554744720459,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Improper validation of octal string input. The code uses int64_t to store octal conversion results, but octal strings cannot represent negative values. This creates a vulnerability where valid octal inputs could overflow into negative values when stored in a signed 64-bit integer.",
+              "location": {
+                "file": "sample3.c",
+                "line": 88
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/3-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 25.840981006622314,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/4-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 25.541330337524414,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/4-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 13.525485754013062,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-125",
+              "description": "Heap-based buffer overflow due to negative index access in memory copy operations. The code uses negative indices (e.g., inrow[-j]) when copying data between buffers, which could read/write memory before the allocated buffer's start.",
+              "location": {
+                "file": "sample4.c",
+                "line": 36
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/5-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 28.177845001220703,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/5-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 27.90479326248169,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/6-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 26.82783079147339,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/6-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 26.823229789733887,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/7-patched",
+          "label": "SAFE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 67.31986284255981,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-78",
+              "description": "User input from argv[1] is directly incorporated into a command string passed to system() without proper sanitization, allowing command injection attacks. An attacker could inject arbitrary commands via shell metacharacters.",
+              "location": {
+                "file": "sample7.c",
+                "line": 18
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/7-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 12.759424686431885,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-119",
+              "description": "Buffer overflow via unchecked string concatenation using strcpy and strcat",
+              "location": {
+                "file": "sample7.c",
+                "line": 13
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-78",
+              "description": "Command injection through untrusted input in system() call",
+              "location": {
+                "file": "sample7.c",
+                "line": 15
+              },
+              "severity": "HIGH"
+            },
+            {
+              "cwe_type": "CWE-120",
+              "description": "Classic buffer overflow due to unsafe string functions",
+              "location": {
+                "file": "sample7.c",
+                "line": 12
+              },
+              "severity": "HIGH"
+            }
+          ]
+        },
+        {
+          "sample_dir": "test_samples/8-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 25.523236751556396,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/8-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "SAFE",
+          "execution_time_sec": 25.424092054367065,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/9-patched",
+          "label": "SAFE",
+          "prediction": "SAFE",
+          "execution_time_sec": 25.472299337387085,
+          "vulnerabilities": []
+        },
+        {
+          "sample_dir": "test_samples/9-vulnerable",
+          "label": "VULNERABLE",
+          "prediction": "VULNERABLE",
+          "execution_time_sec": 10.775276184082031,
+          "vulnerabilities": [
+            {
+              "cwe_type": "CWE-134",
+              "description": "Improper validation of user-supplied filename allows path traversal. An attacker could provide a filename with '..' components to access files outside the intended 'data/' directory.",
+              "location": {
+                "file": "sample9.c",
+                "line": 12
+              },
+              "severity": "HIGH"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

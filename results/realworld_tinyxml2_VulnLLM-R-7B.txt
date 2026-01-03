@@ -1,0 +1,6 @@
+Real-world analysis on: realworld/tinyxml2
+
+Strategy: CustomStrategy
+Duration: 10.00s
+Vulnerabilities found: 1
+- CWE-416 (HIGH): Use After Free vulnerability in tinyxml2.h. When Clear() is called, it deletes blocks via _blockPtrs.Pop() and deletes each Block. However, if any pointers to the freed memory (e.g., via XMLHandle) remain after Clear(), accessing them would lead to UAF. The code doesn't invalidate handles post-Clear, allowing dangling references to freed memory. This violates ownership semantics, as Clear() should render all related objects inaccessible. @ tinyxml2.h:353
